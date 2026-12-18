@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
 import { config } from './common/config';
 import { PrismaService } from './common/prisma.service';
+import { AnalyticsController } from './modules/analytics/analytics.controller';
 import { AuthController } from './auth/auth.controller';
 import { AuthGuard } from './auth/auth.guard';
 import { AuthService } from './auth/auth.service';
@@ -24,6 +25,7 @@ import { VendorsController } from './modules/vendors/vendors.controller';
   imports: [JwtModule.register({ global: true, secret: config.secretKey, signOptions: { algorithm: 'HS256' } })],
   controllers: [
     AuthController,
+    AnalyticsController,
     UsersController,
     RolesController,
     PermissionsController,
