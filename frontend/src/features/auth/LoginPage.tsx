@@ -13,6 +13,15 @@ import type { RootState, AppDispatch } from '../../app/store';
 import { login } from './authSlice';
 import { ROUTES } from '../../utils/paths';
 
+const DEMO_PASSWORD = 'Demo@1234';
+const DEMO_ACCOUNTS = [
+  { role: 'Superadmin', hint: 'Everything, including users and masters', email: 'demo.admin@paperleaf.test' },
+  { role: 'HQ', hint: 'Stock in, approve sub-centre requests', email: 'demo.hq@paperleaf.test' },
+  { role: 'Sub-centre', hint: 'Order from HQ, serve branches', email: 'demo.subcentre@paperleaf.test' },
+  { role: 'Branch', hint: 'Order from its sub-centre', email: 'demo.branch@paperleaf.test' },
+];
+const SHOW_DEMO = import.meta.env.VITE_SHOW_DEMO_ACCOUNTS !== 'false';
+
 const generateSecurityCode = (): string =>
   Math.floor(1000 + Math.random() * 9000).toString();
 
@@ -62,6 +71,12 @@ export const LoginPage = () => {
     setSecurityCode(generateSecurityCode());
     setCaptchaError('');
     setValue('securityCode', '');
+  };
+
+  const fillDemo = (email: string) => {
+    setValue('email', email, { shouldValidate: true });
+    setValue('password', DEMO_PASSWORD, { shouldValidate: true });
+    setValue('securityCode', securityCode, { shouldValidate: true });
   };
 
   const onSubmit = async (data: LoginFormValues) => {
@@ -174,6 +189,29 @@ export const LoginPage = () => {
               </p>
             </Form>
           </FormProvider>
+
+          {SHOW_DEMO && (
+            <section className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3" aria-label="Demo accounts">
+              <h3 className="m-0 mb-1 text-sm font-semibold text-slate-800">Try a demo account</h3>
+              <p className="m-0 mb-2 text-xs text-slate-500">
+                Pick a role to fill the form, then press Sign in. Password for all: <code>{DEMO_PASSWORD}</code>
+              </p>
+              <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
+                {DEMO_ACCOUNTS.map((a) => (
+                  <li key={a.email}>
+                    <button
+                      type="button"
+                      onClick={() => fillDemo(a.email)}
+                      className="w-full cursor-pointer rounded-lg border border-emerald-200 bg-white px-2.5 py-2 text-left hover:border-emerald-500"
+                    >
+                      <span className="block text-sm font-semibold text-slate-800">{a.role}</span>
+                      <span className="block text-[0.7rem] leading-snug text-slate-500">{a.hint}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
       </main>
     </section>
