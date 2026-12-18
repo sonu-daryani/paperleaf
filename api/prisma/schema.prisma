@@ -1,0 +1,524 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Every table keeps an integer id for joins and a public uuid that the API exposes as `id`.
+// Rows with deletedAt set are soft-deleted; the service layer filters them out.
+
+model User {
+  id             Int       @id @default(autoincrement())
+  uuid           String    @unique @default(uuid())
+  email          String    @unique
+  hashedPassword String    @map("hashed_password")
+  firstName      String?   @map("first_name")
+  lastName       String?   @map("last_name")
+  branchId       Int?      @map("branch_id")
+  subCentreId    Int?      @map("sub_centre_id")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  deletedAt      DateTime? @map("deleted_at")
+
+  branch               Branch?                 @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  subCentre            SubCentre?              @relation(fields: [subCentreId], references: [id], onDelete: SetNull)
+  userRoles            UserRole[]
+  branchAssignments    UserBranchAssignment[]
+  subcentreAssignments UserSubCentreAssignment[]
+
+  @@index([deletedAt])
+  @@map("users")
+}
+
+model UserBranchAssignment {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  branchId  Int      @map("branch_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  branch Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, branchId])
+  @@index([userId])
+  @@index([branchId])
+  @@map("user_branch_assignments")
+}
+
+model UserSubCentreAssignment {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  subCentreId Int      @map("sub_centre_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subCentre SubCentre @relation(fields: [subCentreId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, subCentreId])
+  @@index([userId])
+  @@index([subCentreId])
+  @@map("user_subcentre_assignments")
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  uuid        String   @unique @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@index([deletedAt])
+  @@map("roles")
+}
+
+model Permission {
+  id          Int      @id @default(autoincrement())
+  uuid        String   @unique @default(uuid())
+  name        String   @unique
+  description String?
+  resource    String?
+  action      String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  rolePermissions RolePermission[]
+
+  @@index([deletedAt])
+  @@map("permissions")
+}
+
+model UserRole {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  roleId    Int      @map("role_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@index([userId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  id           Int      @id @default(autoincrement())
+  roleId       Int      @map("role_id")
+  permissionId Int      @map("permission_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+// locations
+
+model Country {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid())
+  name      String    @unique
+  currency  String
+  slug      String?   @unique
+  status    String    @default("active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  states State[]
+
+  @@index([status])
+  @@map("countries")
+}
+
+model State {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid())
+  countryId Int       @map("country_id")
+  name      String
+  slug      String?
+  status    String    @default("active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  country   Country    @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  districts District[]
+  zones     Zone[]
+
+  @@unique([countryId, name])
+  @@index([countryId, status])
+  @@map("states")
+}
+
+model District {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid())
+  stateId   Int       @map("state_id")
+  name      String
+  slug      String?
+  status    String    @default("active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  state       State        @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  postalCodes PostalCode[]
+
+  @@unique([stateId, name])
+  @@index([stateId, status])
+  @@map("districts")
+}
+
+model PostalCode {
+  id         Int       @id @default(autoincrement())
+  uuid       String    @unique @default(uuid())
+  districtId Int       @map("district_id")
+  code       String
+  name       String?
+  slug       String?
+  status     String    @default("active")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt  DateTime? @map("deleted_at")
+
+  district District @relation(fields: [districtId], references: [id], onDelete: Cascade)
+
+  @@unique([districtId, code])
+  @@index([districtId, status])
+  @@index([code])
+  @@map("postal_codes")
+}
+
+// directory
+
+model Zone {
+  id              Int       @id @default(autoincrement())
+  uuid            String    @unique @default(uuid())
+  stateId         Int       @map("state_id")
+  code            String?
+  name            String
+  status          String    @default("active")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+  inchargeName    String?   @map("incharge_name")
+  inchargeMobile1 String?   @map("incharge_mobile1")
+  inchargeMobile2 String?   @map("incharge_mobile2")
+  inchargeEmail   String?   @map("incharge_email")
+
+  state      State       @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  subCentres SubCentre[]
+
+  @@unique([stateId, code])
+  @@index([stateId, status])
+  @@map("zones")
+}
+
+model SubCentre {
+  id                Int      @id @default(autoincrement())
+  uuid              String   @unique @default(uuid())
+  zoneId            Int      @map("zone_id")
+  code              String?
+  name              String
+  username          String?  @unique
+  password          String?
+  status            String   @default("active")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at")
+  inchargeName      String?  @map("incharge_name")
+  inchargeMobile1   String?  @map("incharge_mobile1")
+  inchargeMobile2   String?  @map("incharge_mobile2")
+  inchargeEmail     String?  @map("incharge_email")
+  contactName       String?  @map("contact_name")
+  contactMobile     String?  @map("contact_mobile")
+  contactEmail      String?  @map("contact_email")
+  address           String?
+  deliveryAddress   String?  @map("delivery_address")
+  dispatchType      String?  @map("dispatch_type")
+  remarks           String?
+  passStatus        String   @default("no") @map("pass_status")
+  approvedByFinance String   @default("no") @map("approved_by_finance")
+
+  zone      Zone     @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+  branches  Branch[]
+  users     User[]
+  userAssignments UserSubCentreAssignment[]
+
+  @@unique([zoneId, code])
+  @@index([zoneId, status])
+  @@map("sub_centres")
+}
+
+model Branch {
+  id                Int       @id @default(autoincrement())
+  uuid              String    @unique @default(uuid())
+  subCentreId       Int       @map("sub_centre_id")
+  code              String?
+  name              String
+  username          String?   @unique
+  password          String?
+  status            String    @default("active")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt         DateTime? @map("deleted_at")
+  inchargeName      String?   @map("incharge_name")
+  inchargeMobile1   String?   @map("incharge_mobile1")
+  inchargeMobile2   String?   @map("incharge_mobile2")
+  inchargeEmail     String?   @map("incharge_email")
+  contactName       String?   @map("contact_name")
+  contactMobile     String?   @map("contact_mobile")
+  contactEmail      String?   @map("contact_email")
+  contactName2      String?   @map("contact_name2")
+  contactMobile2    String?   @map("contact_mobile2")
+  contactEmail2     String?   @map("contact_email2")
+  address           String?
+  inchargeAddress   String?   @map("incharge_address")
+  deliveryAddress   String?   @map("delivery_address")
+  dispatchType      String?   @map("dispatch_type")
+  sectorStatus      String?   @map("sector_status")
+  bhawan            String?
+  remarks           String?
+  passStatus        String    @default("no") @map("pass_status")
+  approvedByFinance String    @default("no") @map("approved_by_finance")
+
+  subCentre       SubCentre @relation(fields: [subCentreId], references: [id], onDelete: Cascade)
+  users           User[]
+  userAssignments UserBranchAssignment[]
+
+  @@unique([subCentreId, code])
+  @@index([subCentreId, status])
+  @@map("branches")
+}
+
+model Vendor {
+  id            Int       @id @default(autoincrement())
+  uuid          String    @unique @default(uuid())
+  code          String?
+  name          String
+  contactPerson String?   @map("contact_person")
+  phone         String?
+  email         String?
+  address       String?
+  remarks       String?
+  status        String    @default("active")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+
+  requisitions Requisition[]
+
+  @@index([status])
+  @@map("vendors")
+}
+
+// catalogue
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid())
+  code      String?   @unique
+  name      String
+  image     String?
+  status    String    @default("active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  products Product[]
+
+  @@index([status])
+  @@map("categories")
+}
+
+model Product {
+  id         Int       @id @default(autoincrement())
+  uuid       String    @unique @default(uuid())
+  categoryId Int       @map("category_id")
+  code       String?   @unique
+  name       String
+  price      Decimal?  @default(0) @db.Decimal(10, 2)
+  inr        Decimal?  @default(0) @db.Decimal(10, 2)
+  usd        Decimal?  @default(0) @db.Decimal(10, 2)
+  euro       Decimal?  @default(0) @db.Decimal(10, 2)
+  cad        Decimal?  @default(0) @db.Decimal(10, 2)
+  aud        Decimal?  @default(0) @db.Decimal(10, 2)
+  nzd        Decimal?  @default(0) @db.Decimal(10, 2)
+  sgd        Decimal?  @default(0) @db.Decimal(10, 2)
+  aed        Decimal?  @default(0) @db.Decimal(10, 2)
+  gbp        Decimal?  @default(0) @db.Decimal(10, 2)
+  image      String?
+  status     String    @default("active")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at")
+  deletedAt  DateTime? @map("deleted_at")
+
+  category          Category                @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  requisitionItems  RequisitionItem[]
+  stockReturnItems  StockReturnRequestItem[]
+
+  @@index([categoryId, status])
+  @@map("products")
+}
+
+// requisitions
+
+model Requisition {
+  id                  Int       @id @default(autoincrement())
+  fromEntityType      String    @map("from_entity_type")
+  fromBranchId        Int?      @map("from_branch_id")
+  fromSubcentreId     Int?      @map("from_subcentre_id")
+  fromVendorId        Int?      @map("from_vendor_id")
+  toEntityType        String    @map("to_entity_type")
+  toSubcentreId       Int?      @map("to_subcentre_id")
+  createdByUserId     Int?      @map("created_by_user_id")
+  status              String    @default("draft")
+  reference           String?
+  invoiceNum          String?   @unique @map("invoice_num")
+  invoiceDate         DateTime? @map("invoice_date")
+  remarks             String?
+  adjustment          Decimal?  @default(0) @db.Decimal(10, 2)
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @default(now()) @updatedAt @map("updated_at")
+  acknowledgedAt      DateTime? @map("acknowledged_at")
+  acknowledgedByUserId Int?     @map("acknowledged_by_user_id")
+  dispatchedAt        DateTime? @map("dispatched_at")
+  inTransitAt         DateTime? @map("in_transit_at")
+  deliveredAt         DateTime? @map("delivered_at")
+  receivedAckAt       DateTime? @map("received_ack_at")
+  receivedAckByUserId Int?      @map("received_ack_by_user_id")
+
+  items              RequisitionItem[]
+  orderLedgerEntries OrderLedgerEntry[]
+  fromVendor         Vendor? @relation(fields: [fromVendorId], references: [id], onDelete: SetNull)
+
+  @@index([reference])
+  @@index([fromBranchId])
+  @@index([fromSubcentreId])
+  @@index([fromVendorId])
+  @@index([toSubcentreId])
+  @@index([createdByUserId])
+  @@index([status])
+  @@map("requisitions")
+}
+
+model RequisitionItem {
+  id            Int      @id @default(autoincrement())
+  requisitionId Int      @map("requisition_id")
+  productId     Int      @map("product_id")
+  quantity      Int
+  unitPrice     Decimal? @map("unit_price") @db.Decimal(10, 2)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  requisition Requisition @relation(fields: [requisitionId], references: [id], onDelete: Cascade)
+  product     Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("requisition_items")
+}
+
+model OrderLedgerEntry {
+  id                 Int      @id @default(autoincrement())
+  entityType         String   @map("entity_type")
+  entityBranchId     Int?     @map("entity_branch_id")
+  entitySubcentreId  Int?     @map("entity_subcentre_id")
+  requisitionId      Int      @map("requisition_id")
+  entryType          String   @map("entry_type")
+  amount             Decimal  @db.Decimal(12, 2)
+  orderDate          DateTime @map("order_date")
+  status             String?
+  reference          String?
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  requisition Requisition @relation(fields: [requisitionId], references: [id], onDelete: Cascade)
+
+  @@index([entityType])
+  @@index([entityBranchId])
+  @@index([entitySubcentreId])
+  @@index([requisitionId])
+  @@index([orderDate])
+  @@map("order_ledger_entries")
+}
+
+model PaymentLedgerEntry {
+  id                    Int       @id @default(autoincrement())
+  entityType            String    @map("entity_type")
+  entityBranchId        Int?      @map("entity_branch_id")
+  entitySubcentreId     Int?      @map("entity_subcentre_id")
+  amount                Decimal   @db.Decimal(12, 2)
+  paymentType           String    @map("payment_type")
+  referenceType         String?   @map("reference_type")
+  referenceId           Int?      @map("reference_id")
+  ledgerDate            DateTime  @map("ledger_date")
+  description           String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  createdByUserId       Int?      @map("created_by_user_id")
+  category              String?
+  toEntityType          String?   @map("to_entity_type")
+  toSubcentreId         Int?      @map("to_subcentre_id")
+  status                String    @default("pending_ack")
+  acknowledgedAt        DateTime? @map("acknowledged_at")
+  acknowledgedByUserId  Int?      @map("acknowledged_by_user_id")
+  transactionImageUrl   String?   @map("transaction_image_url")
+  transactionImageUrl2  String?   @map("transaction_image_url_2")
+
+  @@index([entityType])
+  @@index([entityBranchId])
+  @@index([entitySubcentreId])
+  @@index([ledgerDate])
+  @@index([category])
+  @@index([status])
+  @@map("payment_ledger_entries")
+}
+
+model StockReturnRequest {
+  id                   Int       @id @default(autoincrement())
+  fromEntityType       String    @map("from_entity_type")
+  fromBranchId         Int?      @map("from_branch_id")
+  fromSubcentreId      Int?      @map("from_subcentre_id")
+  toEntityType         String    @map("to_entity_type")
+  toSubcentreId        Int?      @map("to_subcentre_id")
+  status               String    @default("pending_ack")
+  reference            String?
+  invoiceNum           String?   @unique @map("invoice_num")
+  createdByUserId      Int?      @map("created_by_user_id")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  acknowledgedAt       DateTime? @map("acknowledged_at")
+  acknowledgedByUserId Int?      @map("acknowledged_by_user_id")
+  remarks              String?
+
+  items StockReturnRequestItem[]
+
+  @@index([fromBranchId])
+  @@index([fromSubcentreId])
+  @@index([toSubcentreId])
+  @@index([status])
+  @@index([reference])
+  @@map("stock_return_requests")
+}
+
+model StockReturnRequestItem {
+  id                   Int      @id @default(autoincrement())
+  stockReturnRequestId Int      @map("stock_return_request_id")
+  productId            Int      @map("product_id")
+  quantity             Int
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  stockReturnRequest StockReturnRequest @relation(fields: [stockReturnRequestId], references: [id], onDelete: Cascade)
+  product            Product            @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("stock_return_request_items")
+}

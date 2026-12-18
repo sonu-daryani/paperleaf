@@ -1,0 +1,5 @@
+{
+  "buildCommand": "npx prisma generate && npx nest build",
+  "functions": { "api/index.js": { "includeFiles": "dist/**" } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}

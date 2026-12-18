@@ -1,0 +1,130 @@
+/**
+ * Paperleaf app shell overrides — load after theme style.css / responsive.css
+ * Neutralizes legacy `motion.div > footer` / `div > footer` fixed full-width rules and nav rules.
+ */
+
+/* Legacy header-main is full-viewport fixed; we use pl-navbar only */
+header.pl-navbar {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 4rem;
+  padding: 0.75rem var(--pl-gutter-x, 1.5rem) !important;
+  margin: 0 !important;
+  z-index: 30 !important;
+  background-color: #fff !important;
+  border-bottom: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+header.pl-navbar::before {
+  display: none !important;
+}
+
+/* Shell: flex row — sidebar | main column */
+.app-wrapper.pl-app-layout {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.app-wrapper.pl-app-layout > .pl-sidebar {
+  flex: 0 0 auto !important;
+  align-self: stretch !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+}
+
+.app-wrapper.pl-app-layout .pl-app-main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Theme forces any direct child footer to fixed full-width — reset for Paperleaf app footer only */
+.app-wrapper.pl-app-layout .pl-app-main > footer.pl-app-main__footer,
+div.app-wrapper.pl-app-layout div.pl-app-main > footer.pl-app-main__footer {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0.75rem var(--pl-gutter-x, 1.5rem) !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  background-color: #fff !important;
+  border-top: 1px solid #e2e8f0 !important;
+  box-sizing: border-box !important;
+}
+
+.app-wrapper.pl-app-layout .pl-app-main__content,
+.app-wrapper.pl-app-layout .pl-app-main__content-box {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.app-wrapper.pl-app-layout .pl-app-main__content > .pl-page__body,
+.app-wrapper.pl-app-layout .pl-app-main__content-box > .pl-page__body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Theme sets global `nav { position:fixed; display:inline-block }` — reset for Paperleaf sidebar */
+aside.pl-sidebar .pl-sidebar__nav,
+.pl-sidebar .pl-sidebar__nav {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  z-index: auto !important;
+}
+
+aside.pl-sidebar .pl-sidebar__nav ul,
+.pl-sidebar .pl-sidebar__list,
+.pl-sidebar .pl-sidebar__sublist {
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  opacity: 1 !important;
+}
+
+.pl-app-layout--mobile.pl-app-layout--drawer-open .pl-sidebar .pl-sidebar__link-label,
+.pl-app-layout--mobile.pl-app-layout--drawer-open .pl-sidebar .pl-sidebar__chevron,
+.pl-app-layout--mobile.pl-app-layout--drawer-open .pl-sidebar .pl-sidebar__brand-text {
+  display: inline !important;
+}
+
+.pl-app-layout--mobile.pl-app-layout--drawer-open .pl-sidebar .pl-sidebar__sublist {
+  display: block !important;
+}

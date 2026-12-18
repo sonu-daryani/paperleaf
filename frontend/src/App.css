@@ -1,0 +1,65 @@
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+/* App shell — flex layout in index.css (.pl-app-layout) */
+.app-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+}
+
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content main {
+  flex: 1;
+}
+
+/* Horizontal Sidebar Hover Dropdown Styles */
+.horizontal-sidebar .main-nav > li:not(.no-sub) {
+  position: relative;
+}
+
+.horizontal-sidebar .main-nav > li:not(.no-sub) > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.horizontal-sidebar .main-nav > li:not(.no-sub) > ul > li {
+  padding: 0;
+  line-height: 2;
+}
+
+.horizontal-sidebar .main-nav > li:not(.no-sub) > ul > li > a {
+  text-decoration: none;
+  color: rgba(var(--dark), 1);
+  font-weight: 400;
+  display: block;
+  transition: var(--app-transition);
+}
+
+.horizontal-sidebar .main-nav > li:not(.no-sub) > ul > li > a:hover {
+  color: rgba(var(--primary), 1);
+  font-weight: 500;
+}

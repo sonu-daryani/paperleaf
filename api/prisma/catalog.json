@@ -1,0 +1,268 @@
+{
+ "categories": [
+  {
+   "code": "CAT-FICT",
+   "name": "Fiction",
+   "image": "/covers/BK-001.svg"
+  },
+  {
+   "code": "CAT-NONF",
+   "name": "Non-fiction",
+   "image": "/covers/NF-001.svg"
+  },
+  {
+   "code": "CAT-KIDS",
+   "name": "Children's Books",
+   "image": "/covers/KD-001.svg"
+  },
+  {
+   "code": "CAT-MAG",
+   "name": "Magazines",
+   "image": "/covers/MG-001.svg"
+  }
+ ],
+ "products": {
+  "CAT-FICT": [
+   {
+    "code": "BK-001",
+    "name": "Pride and Prejudice",
+    "price": 299.0,
+    "inr": 299.0,
+    "usd": 3.6,
+    "gbp": 2.85,
+    "image": "/covers/BK-001.svg"
+   },
+   {
+    "code": "BK-002",
+    "name": "Moby-Dick",
+    "price": 349.0,
+    "inr": 349.0,
+    "usd": 4.2,
+    "gbp": 3.32,
+    "image": "/covers/BK-002.svg"
+   },
+   {
+    "code": "BK-003",
+    "name": "Frankenstein",
+    "price": 249.0,
+    "inr": 249.0,
+    "usd": 3.0,
+    "gbp": 2.37,
+    "image": "/covers/BK-003.svg"
+   },
+   {
+    "code": "BK-004",
+    "name": "Great Expectations",
+    "price": 329.0,
+    "inr": 329.0,
+    "usd": 3.96,
+    "gbp": 3.13,
+    "image": "/covers/BK-004.svg"
+   },
+   {
+    "code": "BK-005",
+    "name": "Dracula",
+    "price": 299.0,
+    "inr": 299.0,
+    "usd": 3.6,
+    "gbp": 2.85,
+    "image": "/covers/BK-005.svg"
+   },
+   {
+    "code": "BK-006",
+    "name": "Jane Eyre",
+    "price": 319.0,
+    "inr": 319.0,
+    "usd": 3.84,
+    "gbp": 3.04,
+    "image": "/covers/BK-006.svg"
+   },
+   {
+    "code": "BK-007",
+    "name": "The Picture of Dorian Gray",
+    "price": 229.0,
+    "inr": 229.0,
+    "usd": 2.76,
+    "gbp": 2.18,
+    "image": "/covers/BK-007.svg"
+   }
+  ],
+  "CAT-NONF": [
+   {
+    "code": "NF-001",
+    "name": "Walden",
+    "price": 279.0,
+    "inr": 279.0,
+    "usd": 3.36,
+    "gbp": 2.66,
+    "image": "/covers/NF-001.svg"
+   },
+   {
+    "code": "NF-002",
+    "name": "The Art of War",
+    "price": 199.0,
+    "inr": 199.0,
+    "usd": 2.4,
+    "gbp": 1.9,
+    "image": "/covers/NF-002.svg"
+   },
+   {
+    "code": "NF-003",
+    "name": "Meditations",
+    "price": 229.0,
+    "inr": 229.0,
+    "usd": 2.76,
+    "gbp": 2.18,
+    "image": "/covers/NF-003.svg"
+   },
+   {
+    "code": "NF-004",
+    "name": "On the Origin of Species",
+    "price": 399.0,
+    "inr": 399.0,
+    "usd": 4.81,
+    "gbp": 3.8,
+    "image": "/covers/NF-004.svg"
+   },
+   {
+    "code": "NF-005",
+    "name": "The Prince",
+    "price": 189.0,
+    "inr": 189.0,
+    "usd": 2.28,
+    "gbp": 1.8,
+    "image": "/covers/NF-005.svg"
+   },
+   {
+    "code": "NF-006",
+    "name": "A Room of One's Own",
+    "price": 209.0,
+    "inr": 209.0,
+    "usd": 2.52,
+    "gbp": 1.99,
+    "image": "/covers/NF-006.svg"
+   }
+  ],
+  "CAT-KIDS": [
+   {
+    "code": "KD-001",
+    "name": "Alice's Adventures in Wonderland",
+    "price": 249.0,
+    "inr": 249.0,
+    "usd": 3.0,
+    "gbp": 2.37,
+    "image": "/covers/KD-001.svg"
+   },
+   {
+    "code": "KD-002",
+    "name": "The Jungle Book",
+    "price": 259.0,
+    "inr": 259.0,
+    "usd": 3.12,
+    "gbp": 2.47,
+    "image": "/covers/KD-002.svg"
+   },
+   {
+    "code": "KD-003",
+    "name": "Peter Pan",
+    "price": 229.0,
+    "inr": 229.0,
+    "usd": 2.76,
+    "gbp": 2.18,
+    "image": "/covers/KD-003.svg"
+   },
+   {
+    "code": "KD-004",
+    "name": "The Wonderful Wizard of Oz",
+    "price": 269.0,
+    "inr": 269.0,
+    "usd": 3.24,
+    "gbp": 2.56,
+    "image": "/covers/KD-004.svg"
+   },
+   {
+    "code": "KD-005",
+    "name": "Treasure Island",
+    "price": 239.0,
+    "inr": 239.0,
+    "usd": 2.88,
+    "gbp": 2.28,
+    "image": "/covers/KD-005.svg"
+   },
+   {
+    "code": "KD-006",
+    "name": "Heidi",
+    "price": 219.0,
+    "inr": 219.0,
+    "usd": 2.64,
+    "gbp": 2.09,
+    "image": "/covers/KD-006.svg"
+   }
+  ],
+  "CAT-MAG": [
+   {
+    "code": "MG-001",
+    "name": "Science Weekly",
+    "price": 150.0,
+    "inr": 150.0,
+    "usd": 1.81,
+    "gbp": 1.43,
+    "image": "/covers/MG-001.svg"
+   },
+   {
+    "code": "MG-002",
+    "name": "Cooking Corner",
+    "price": 120.0,
+    "inr": 120.0,
+    "usd": 1.45,
+    "gbp": 1.14,
+    "image": "/covers/MG-002.svg"
+   },
+   {
+    "code": "MG-003",
+    "name": "Travel Trails",
+    "price": 180.0,
+    "inr": 180.0,
+    "usd": 2.17,
+    "gbp": 1.71,
+    "image": "/covers/MG-003.svg"
+   },
+   {
+    "code": "MG-004",
+    "name": "Tech Today",
+    "price": 160.0,
+    "inr": 160.0,
+    "usd": 1.93,
+    "gbp": 1.52,
+    "image": "/covers/MG-004.svg"
+   },
+   {
+    "code": "MG-005",
+    "name": "Garden & Home",
+    "price": 140.0,
+    "inr": 140.0,
+    "usd": 1.69,
+    "gbp": 1.33,
+    "image": "/covers/MG-005.svg"
+   },
+   {
+    "code": "MG-006",
+    "name": "Sports Digest",
+    "price": 130.0,
+    "inr": 130.0,
+    "usd": 1.57,
+    "gbp": 1.24,
+    "image": "/covers/MG-006.svg"
+   },
+   {
+    "code": "MG-007",
+    "name": "Kids Monthly",
+    "price": 110.0,
+    "inr": 110.0,
+    "usd": 1.33,
+    "gbp": 1.05,
+    "image": "/covers/MG-007.svg"
+   }
+  ]
+ }
+}

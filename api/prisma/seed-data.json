@@ -1,0 +1,587 @@
+{
+  "permissions": [
+    {
+      "name": "users.create",
+      "description": "Create users",
+      "resource": "users",
+      "action": "create"
+    },
+    {
+      "name": "users.read",
+      "description": "View users",
+      "resource": "users",
+      "action": "read"
+    },
+    {
+      "name": "users.update",
+      "description": "Update users",
+      "resource": "users",
+      "action": "update"
+    },
+    {
+      "name": "users.delete",
+      "description": "Delete users",
+      "resource": "users",
+      "action": "delete"
+    },
+    {
+      "name": "roles.create",
+      "description": "Create roles",
+      "resource": "roles",
+      "action": "create"
+    },
+    {
+      "name": "roles.read",
+      "description": "View roles",
+      "resource": "roles",
+      "action": "read"
+    },
+    {
+      "name": "roles.update",
+      "description": "Update roles",
+      "resource": "roles",
+      "action": "update"
+    },
+    {
+      "name": "roles.delete",
+      "description": "Delete roles",
+      "resource": "roles",
+      "action": "delete"
+    },
+    {
+      "name": "permissions.create",
+      "description": "Create permissions",
+      "resource": "permissions",
+      "action": "create"
+    },
+    {
+      "name": "permissions.read",
+      "description": "View permissions",
+      "resource": "permissions",
+      "action": "read"
+    },
+    {
+      "name": "permissions.update",
+      "description": "Update permissions",
+      "resource": "permissions",
+      "action": "update"
+    },
+    {
+      "name": "permissions.delete",
+      "description": "Delete permissions",
+      "resource": "permissions",
+      "action": "delete"
+    },
+    {
+      "name": "countries.manage",
+      "description": "Manage countries",
+      "resource": "countries",
+      "action": "manage"
+    },
+    {
+      "name": "states.manage",
+      "description": "Manage states",
+      "resource": "states",
+      "action": "manage"
+    },
+    {
+      "name": "districts.manage",
+      "description": "Manage districts",
+      "resource": "districts",
+      "action": "manage"
+    },
+    {
+      "name": "postalcodes.manage",
+      "description": "Manage postal codes",
+      "resource": "postalcodes",
+      "action": "manage"
+    },
+    {
+      "name": "zones.manage",
+      "description": "Manage zones",
+      "resource": "zones",
+      "action": "manage"
+    },
+    {
+      "name": "subcentres.manage",
+      "description": "Manage sub-centres",
+      "resource": "subcentres",
+      "action": "manage"
+    },
+    {
+      "name": "branches.manage",
+      "description": "Manage branches",
+      "resource": "branches",
+      "action": "manage"
+    },
+    {
+      "name": "categories.manage",
+      "description": "Manage categories",
+      "resource": "categories",
+      "action": "manage"
+    },
+    {
+      "name": "products.manage",
+      "description": "Manage products",
+      "resource": "products",
+      "action": "manage"
+    },
+    {
+      "name": "requisition:read",
+      "description": "View requisitions",
+      "resource": "requisition",
+      "action": "read"
+    },
+    {
+      "name": "requisition:create",
+      "description": "Create requisitions (own only with read)",
+      "resource": "requisition",
+      "action": "create"
+    },
+    {
+      "name": "requisition:write",
+      "description": "Create/edit/ack requisitions (all)",
+      "resource": "requisition",
+      "action": "write"
+    },
+    {
+      "name": "requisition:status-update",
+      "description": "Update requisition status (e.g. acknowledge receive)",
+      "resource": "requisition",
+      "action": "status-update"
+    },
+    {
+      "name": "stock_return:read",
+      "description": "View stock return requests",
+      "resource": "stock_return",
+      "action": "read"
+    },
+    {
+      "name": "stock_return:write",
+      "description": "Create and acknowledge stock return requests",
+      "resource": "stock_return",
+      "action": "write"
+    },
+    {
+      "name": "order_ledger:read",
+      "description": "View order ledger",
+      "resource": "order_ledger",
+      "action": "read"
+    },
+    {
+      "name": "payment_ledger:read",
+      "description": "View payment ledger",
+      "resource": "payment_ledger",
+      "action": "read"
+    },
+    {
+      "name": "payment_ledger:write",
+      "description": "Create payment ledger entries",
+      "resource": "payment_ledger",
+      "action": "write"
+    },
+    {
+      "name": "payment_ledger:update",
+      "description": "Update payment ledger entries",
+      "resource": "payment_ledger",
+      "action": "update"
+    },
+    {
+      "name": "user:read",
+      "description": "View users (API)",
+      "resource": "users",
+      "action": "read"
+    },
+    {
+      "name": "user:create",
+      "description": "Create user (API)",
+      "resource": "users",
+      "action": "create"
+    },
+    {
+      "name": "user:manage_roles",
+      "description": "Manage user roles (API)",
+      "resource": "users",
+      "action": "manage_roles"
+    },
+    {
+      "name": "user:delete",
+      "description": "Delete user (API)",
+      "resource": "users",
+      "action": "delete"
+    },
+    {
+      "name": "role:read",
+      "description": "View roles (API)",
+      "resource": "roles",
+      "action": "read"
+    },
+    {
+      "name": "role:create",
+      "description": "Create role (API)",
+      "resource": "roles",
+      "action": "create"
+    },
+    {
+      "name": "role:update",
+      "description": "Update role (API)",
+      "resource": "roles",
+      "action": "update"
+    },
+    {
+      "name": "role:manage_permissions",
+      "description": "Manage role permissions (API)",
+      "resource": "roles",
+      "action": "manage_permissions"
+    },
+    {
+      "name": "role:delete",
+      "description": "Delete role (API)",
+      "resource": "roles",
+      "action": "delete"
+    },
+    {
+      "name": "permission:read",
+      "description": "View permissions (API)",
+      "resource": "permissions",
+      "action": "read"
+    },
+    {
+      "name": "permission:create",
+      "description": "Create permission (API)",
+      "resource": "permissions",
+      "action": "create"
+    },
+    {
+      "name": "permission:update",
+      "description": "Update permission (API)",
+      "resource": "permissions",
+      "action": "update"
+    },
+    {
+      "name": "permission:delete",
+      "description": "Delete permission (API)",
+      "resource": "permissions",
+      "action": "delete"
+    },
+    {
+      "name": "country:read",
+      "description": "View countries (API)",
+      "resource": "countries",
+      "action": "read"
+    },
+    {
+      "name": "country:write",
+      "description": "Create/update country (API)",
+      "resource": "countries",
+      "action": "write"
+    },
+    {
+      "name": "country:delete",
+      "description": "Delete country (API)",
+      "resource": "countries",
+      "action": "delete"
+    },
+    {
+      "name": "state:read",
+      "description": "View states (API)",
+      "resource": "states",
+      "action": "read"
+    },
+    {
+      "name": "state:write",
+      "description": "Create/update state (API)",
+      "resource": "states",
+      "action": "write"
+    },
+    {
+      "name": "state:delete",
+      "description": "Delete state (API)",
+      "resource": "states",
+      "action": "delete"
+    },
+    {
+      "name": "district:read",
+      "description": "View districts (API)",
+      "resource": "districts",
+      "action": "read"
+    },
+    {
+      "name": "district:write",
+      "description": "Create/update district (API)",
+      "resource": "districts",
+      "action": "write"
+    },
+    {
+      "name": "district:delete",
+      "description": "Delete district (API)",
+      "resource": "districts",
+      "action": "delete"
+    },
+    {
+      "name": "postalcode:read",
+      "description": "View postal codes (API)",
+      "resource": "postalcodes",
+      "action": "read"
+    },
+    {
+      "name": "postalcode:write",
+      "description": "Create/update postal code (API)",
+      "resource": "postalcodes",
+      "action": "write"
+    },
+    {
+      "name": "postalcode:delete",
+      "description": "Delete postal code (API)",
+      "resource": "postalcodes",
+      "action": "delete"
+    },
+    {
+      "name": "zone:read",
+      "description": "View zones (API)",
+      "resource": "zones",
+      "action": "read"
+    },
+    {
+      "name": "zone:write",
+      "description": "Create/update zone (API)",
+      "resource": "zones",
+      "action": "write"
+    },
+    {
+      "name": "zone:delete",
+      "description": "Delete zone (API)",
+      "resource": "zones",
+      "action": "delete"
+    },
+    {
+      "name": "subcentre:read",
+      "description": "View sub-centres (API)",
+      "resource": "subcentres",
+      "action": "read"
+    },
+    {
+      "name": "subcentre:write",
+      "description": "Create/update sub-centre (API)",
+      "resource": "subcentres",
+      "action": "write"
+    },
+    {
+      "name": "subcentre:delete",
+      "description": "Delete sub-centre (API)",
+      "resource": "subcentres",
+      "action": "delete"
+    },
+    {
+      "name": "branch:read",
+      "description": "View branches (API)",
+      "resource": "branches",
+      "action": "read"
+    },
+    {
+      "name": "branch:write",
+      "description": "Create/update branch (API)",
+      "resource": "branches",
+      "action": "write"
+    },
+    {
+      "name": "branch:delete",
+      "description": "Delete branch (API)",
+      "resource": "branches",
+      "action": "delete"
+    },
+    {
+      "name": "vendor:read",
+      "description": "View vendors (API)",
+      "resource": "vendors",
+      "action": "read"
+    },
+    {
+      "name": "vendor:write",
+      "description": "Create/update vendor (API)",
+      "resource": "vendors",
+      "action": "write"
+    },
+    {
+      "name": "vendor:delete",
+      "description": "Delete vendor (API)",
+      "resource": "vendors",
+      "action": "delete"
+    },
+    {
+      "name": "category:read",
+      "description": "View categories (API)",
+      "resource": "categories",
+      "action": "read"
+    },
+    {
+      "name": "category:write",
+      "description": "Create/update category (API)",
+      "resource": "categories",
+      "action": "write"
+    },
+    {
+      "name": "category:delete",
+      "description": "Delete category (API)",
+      "resource": "categories",
+      "action": "delete"
+    },
+    {
+      "name": "product:read",
+      "description": "View products (API)",
+      "resource": "products",
+      "action": "read"
+    },
+    {
+      "name": "product:write",
+      "description": "Create/update product (API)",
+      "resource": "products",
+      "action": "write"
+    },
+    {
+      "name": "product:delete",
+      "description": "Delete product (API)",
+      "resource": "products",
+      "action": "delete"
+    },
+    {
+      "name": "read:users",
+      "description": "Read users (example)",
+      "resource": "users",
+      "action": "read"
+    },
+    {
+      "name": "read:devices",
+      "description": "Read devices (example)",
+      "resource": "devices",
+      "action": "read"
+    },
+    {
+      "name": "write:users",
+      "description": "Write users (example)",
+      "resource": "users",
+      "action": "write"
+    }
+  ],
+  "roles": [
+    {
+      "name": "superadmin",
+      "description": "Super Administrator with all permissions"
+    },
+    {
+      "name": "admin",
+      "description": "Administrator with elevated permissions"
+    },
+    {
+      "name": "moderator",
+      "description": "Moderator with limited administrative permissions"
+    },
+    {
+      "name": "user",
+      "description": "Regular user with basic permissions"
+    }
+  ],
+  "locations": {
+    "India": {
+      "currency": "INR",
+      "states": {
+        "Delhi": [
+          "Central Delhi",
+          "East Delhi",
+          "New Delhi",
+          "North Delhi",
+          "South Delhi"
+        ],
+        "Maharashtra": [
+          "Mumbai",
+          "Pune",
+          "Nagpur",
+          "Thane",
+          "Nashik"
+        ],
+        "Karnataka": [
+          "Bangalore",
+          "Mysore",
+          "Mangalore",
+          "Hubli",
+          "Belgaum"
+        ],
+        "Tamil Nadu": [
+          "Chennai",
+          "Coimbatore",
+          "Madurai",
+          "Tiruchirappalli",
+          "Salem"
+        ],
+        "West Bengal": [
+          "Kolkata",
+          "Howrah",
+          "Darjeeling",
+          "Siliguri",
+          "Asansol"
+        ]
+      }
+    },
+    "United States": {
+      "currency": "USD",
+      "states": {
+        "California": [
+          "Los Angeles",
+          "San Francisco",
+          "San Diego",
+          "San Jose",
+          "Sacramento"
+        ],
+        "Texas": [
+          "Houston",
+          "Dallas",
+          "Austin",
+          "San Antonio",
+          "Fort Worth"
+        ],
+        "New York": [
+          "New York City",
+          "Buffalo",
+          "Rochester",
+          "Albany",
+          "Syracuse"
+        ]
+      }
+    },
+    "United Kingdom": {
+      "currency": "GBP",
+      "states": {
+        "England": [
+          "London",
+          "Manchester",
+          "Birmingham",
+          "Liverpool",
+          "Leeds"
+        ],
+        "Scotland": [
+          "Edinburgh",
+          "Glasgow",
+          "Aberdeen",
+          "Dundee",
+          "Inverness"
+        ]
+      }
+    }
+  },
+  "userPermissions": [
+    "requisition:read",
+    "requisition:create",
+    "requisition:status-update",
+    "stock_return:read",
+    "stock_return:write",
+    "product:read",
+    "category:read",
+    "payment_ledger:read",
+    "payment_ledger:write",
+    "payment_ledger:update",
+    "vendor:read",
+    "vendor:write",
+    "vendor:delete",
+    "requisition:write"
+  ]
+}
