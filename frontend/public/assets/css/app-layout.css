@@ -128,3 +128,54 @@ aside.pl-sidebar .pl-sidebar__nav ul,
 .pl-app-layout--mobile.pl-app-layout--drawer-open .pl-sidebar .pl-sidebar__sublist {
   display: block !important;
 }
+
+/* Step indicator used on the cart, requisition and review pages. */
+.steps {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 0.5rem;
+}
+.steps .line {
+  position: absolute;
+  top: 1.35rem;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: #cbd5e1;
+  z-index: 0;
+}
+.steps .step {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+.steps .circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid #0d7a5f;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #0d7a5f;
+  background: #fff;
+}
+.steps .circle.active {
+  background: #0d7a5f;
+  color: #fff;
+}
+.steps .label {
+  font-size: 0.8125rem;
+  color: #475569;
+}
