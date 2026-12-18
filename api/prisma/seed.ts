@@ -135,6 +135,90 @@ async function seedDemo() {
       data: { fromEntityType: 'subcentre', fromSubcentreId: sub.id, toEntityType: 'hq', createdByUserId: ids['demo.subcentre@paperleaf.test'], status: 'pending_ack_request_to', reference: 'DEMO-SC-REQ', invoiceNum: 'PLDEMO2', invoiceDate: now, items: { create: lines(20) } },
     });
   }
+  await seedHistory({ vendorId: vendor.id, subId: sub.id, branchId: branch.id, hq: ids['demo.hq@paperleaf.test'], sc: ids['demo.subcentre@paperleaf.test'], br: ids['demo.branch@paperleaf.test'] });
+}
+
+// About 90 days of requisitions and payments so the dashboard charts have something to show.
+async function seedHistory(c: { vendorId: number; subId: number; branchId: number; hq: number; sc: number; br: number }) {
+  if (await prisma.requisition.findFirst({ where: { reference: { startsWith: 'DEMO-HIST' } } })) return;
+  console.log('Seeding demo history');
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  const int = (a: number, b: number) => a + Math.floor(rnd() * (b - a + 1));
+  const products = await prisma.product.findMany({ orderBy: { id: 'asc' } });
+  const DAY = 86_400_000;
+  const now = Date.now();
+
+  const lines = () => {
+    const picked = [...products].sort(() => rnd() - 0.5).slice(0, int(2, 4));
+    return picked.map((p) => ({ productId: p.id, quantity: int(5, 30), unitPrice: p.inr ?? 0 }));
+  };
+
+  await prisma.requisition.create({
+    data: {
+      fromEntityType: 'vendor', fromVendorId: c.vendorId, toEntityType: 'hq', createdByUserId: c.hq, status: 'completed',
+      reference: 'DEMO-HIST-STOCK', invoiceNum: 'PLH-STOCK', invoiceDate: new Date(now - 130 * DAY), createdAt: new Date(now - 130 * DAY),
+      receivedAckAt: new Date(now - 129 * DAY), receivedAckByUserId: c.hq,
+      items: { create: products.map((p) => ({ productId: p.id, quantity: 600, unitPrice: p.inr ?? 0 })) },
+    },
+  });
+
+  const mid = ['pending_ack_request_to', 'in_progress', 'dispatch', 'in_transit', 'pending_ack_receive'];
+  for (let i = 0; i < 95; i++) {
+    const age = Math.floor(Math.pow(rnd(), 0.8) * 90);
+    const created = new Date(now - age * DAY - int(0, 20) * 3_600_000);
+    const fromBranch = rnd() < 0.6;
+    const recent = age < 8;
+    const status = recent && rnd() < 0.7 ? mid[int(0, mid.length - 1)] : rnd() < 0.08 ? 'pending_ack_request_to' : 'completed';
+    const done = status === 'completed';
+    const took = int(20, 96) * 3_600_000;
+    const ackAt = new Date(created.getTime() + int(2, 10) * 3_600_000);
+    await prisma.requisition.create({
+      data: {
+        fromEntityType: fromBranch ? 'branch' : 'subcentre',
+        fromBranchId: fromBranch ? c.branchId : null,
+        fromSubcentreId: fromBranch ? null : c.subId,
+        toEntityType: fromBranch ? 'subcentre' : 'hq',
+        toSubcentreId: fromBranch ? c.subId : null,
+        createdByUserId: fromBranch ? c.br : c.sc,
+        status,
+        reference: `DEMO-HIST-${i}`,
+        invoiceNum: `PLH${String(i).padStart(3, '0')}`,
+        invoiceDate: created,
+        createdAt: created,
+        acknowledgedAt: status === 'pending_ack_request_to' ? null : ackAt,
+        acknowledgedByUserId: status === 'pending_ack_request_to' ? null : c.hq,
+        receivedAckAt: done ? new Date(created.getTime() + took) : null,
+        receivedAckByUserId: done ? (fromBranch ? c.br : c.sc) : null,
+        items: { create: lines() },
+      },
+    });
+  }
+
+  for (let i = 0; i < 40; i++) {
+    const age = int(0, 88);
+    const fromBranch = rnd() < 0.4;
+    const paid = age > 6 && rnd() < 0.8;
+    await prisma.paymentLedgerEntry.create({
+      data: {
+        entityType: fromBranch ? 'branch' : 'subcentre',
+        entityBranchId: fromBranch ? c.branchId : null,
+        entitySubcentreId: fromBranch ? null : c.subId,
+        amount: -int(20, 160) * 100,
+        paymentType: 'payment_out',
+        category: fromBranch ? 'publication_br_sc' : 'publication_sc_hq',
+        toEntityType: fromBranch ? 'subcentre' : 'hq',
+        toSubcentreId: fromBranch ? c.subId : null,
+        ledgerDate: new Date(now - age * DAY),
+        createdAt: new Date(now - age * DAY),
+        createdByUserId: fromBranch ? c.br : c.sc,
+        status: paid ? 'acknowledged' : 'pending_ack',
+        acknowledgedAt: paid ? new Date(now - (age - 1) * DAY) : null,
+        acknowledgedByUserId: paid ? c.hq : null,
+        description: 'Demo payment',
+      },
+    });
+  }
 }
 
 main()
