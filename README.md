@@ -40,6 +40,8 @@ Live at https://paperleaf-app.vercel.app. Every demo account uses the password `
 | Sub-centre | demo.subcentre@paperleaf.test | Order from HQ, fulfil branch orders, return stock |
 | Branch | demo.branch@paperleaf.test | Order from its sub-centre, return stock |
 
+The login page also lists them: pick a role and the form fills itself. Set `VITE_SHOW_DEMO_ACCOUNTS=false` to hide that panel.
+
 Seed them into your own database with `SEED_DEMO=true npm run db:seed`.
 
 ## Deploy
