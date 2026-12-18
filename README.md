@@ -29,6 +29,19 @@ npm run dev                   # http://localhost:5173
 
 Sign in with `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` from `api/.env`.
 
+## Demo logins
+
+Live at https://paperleaf-app.vercel.app. Every demo account uses the password `Demo@1234`. The password field is shared and public, so don't enter anything real.
+
+| Role | Email | What it can do |
+| --- | --- | --- |
+| Superadmin | demo.admin@paperleaf.test | Everything, including users, roles and masters |
+| HQ | demo.hq@paperleaf.test | Stock in from vendors, acknowledge sub-centre requests |
+| Sub-centre | demo.subcentre@paperleaf.test | Order from HQ, fulfil branch orders, return stock |
+| Branch | demo.branch@paperleaf.test | Order from its sub-centre, return stock |
+
+Seed them into your own database with `SEED_DEMO=true npm run db:seed`.
+
 ## Deploy
 
 Both folders are separate Vercel projects. Set `DATABASE_URL`, `DIRECT_URL`, `SECRET_KEY`, `CORS_ORIGINS` (the frontend URL) and `ENVIRONMENT=production` on the API project, and `VITE_API_BASE_URL` on the frontend project.
