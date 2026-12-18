@@ -3877,3 +3877,37 @@
   }
 }
 
+
+/* Point Bootstrap's own primary color at the brand green. */
+:root {
+  --bs-primary: #0d7a5f;
+  --bs-primary-rgb: 13, 122, 95;
+  --bs-link-color: #0d7a5f;
+  --bs-link-color-rgb: 13, 122, 95;
+  --bs-link-hover-color: #0a6450;
+  --bs-link-hover-color-rgb: 10, 100, 80;
+  --bs-focus-ring-color: rgba(13, 122, 95, 0.25);
+}
+.btn-primary {
+  --bs-btn-bg: #0d7a5f;
+  --bs-btn-border-color: #0d7a5f;
+  --bs-btn-hover-bg: #0a6450;
+  --bs-btn-hover-border-color: #0a6450;
+  --bs-btn-active-bg: #084d3d;
+  --bs-btn-active-border-color: #084d3d;
+  --bs-btn-disabled-bg: #0d7a5f;
+  --bs-btn-disabled-border-color: #0d7a5f;
+  --bs-btn-focus-shadow-rgb: 13, 122, 95;
+}
+.btn-outline-primary {
+  --bs-btn-color: #0d7a5f;
+  --bs-btn-border-color: #0d7a5f;
+  --bs-btn-hover-bg: #0d7a5f;
+  --bs-btn-hover-border-color: #0d7a5f;
+  --bs-btn-active-bg: #0a6450;
+  --bs-btn-active-border-color: #0a6450;
+}
+.form-check-input:checked {
+  background-color: #0d7a5f;
+  border-color: #0d7a5f;
+}
