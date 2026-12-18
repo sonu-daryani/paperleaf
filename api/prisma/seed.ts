@@ -81,7 +81,60 @@ async function main() {
       });
     }
   }
+
+  if (process.env.SEED_DEMO === 'true') await seedDemo();
   console.log('Done');
+}
+
+// Demo accounts and sample data so each role can be tried. The password is public on purpose.
+async function seedDemo() {
+  console.log('Seeding demo accounts');
+  const password = process.env.SEED_DEMO_PASSWORD || 'Demo@1234';
+  const hashed = await bcrypt.hash(password, 12);
+
+  const state = await prisma.state.findFirstOrThrow({ where: { name: 'Delhi' } });
+  const zone = (await prisma.zone.findFirst({ where: { stateId: state.id, code: 'Z-NORTH' } })) ?? (await prisma.zone.create({ data: { name: 'North zone', code: 'Z-NORTH', stateId: state.id } }));
+  const sub = (await prisma.subCentre.findFirst({ where: { zoneId: zone.id, code: 'SC-DEL' } })) ?? (await prisma.subCentre.create({ data: { name: 'Delhi sub-centre', code: 'SC-DEL', zoneId: zone.id } }));
+  const branch = (await prisma.branch.findFirst({ where: { subCentreId: sub.id, code: 'BR-SKT' } })) ?? (await prisma.branch.create({ data: { name: 'Saket branch', code: 'BR-SKT', subCentreId: sub.id } }));
+  const vendor = (await prisma.vendor.findFirst({ where: { code: 'V-ACME' } })) ?? (await prisma.vendor.create({ data: { name: 'Acme Print', code: 'V-ACME' } }));
+
+  const roles = {
+    superadmin: await prisma.role.findUniqueOrThrow({ where: { name: 'superadmin' } }),
+    user: await prisma.role.findUniqueOrThrow({ where: { name: 'user' } }),
+  };
+  const accounts = [
+    { email: 'demo.admin@paperleaf.test', first: 'Demo', last: 'Superadmin', role: roles.superadmin, branchId: null as number | null, subId: null as number | null },
+    { email: 'demo.hq@paperleaf.test', first: 'Demo', last: 'HQ', role: roles.user, branchId: null, subId: null },
+    { email: 'demo.subcentre@paperleaf.test', first: 'Demo', last: 'Subcentre', role: roles.user, branchId: null, subId: sub.id },
+    { email: 'demo.branch@paperleaf.test', first: 'Demo', last: 'Branch', role: roles.user, branchId: branch.id, subId: null },
+  ];
+  const ids: Record<string, number> = {};
+  for (const a of accounts) {
+    const u = await prisma.user.upsert({
+      where: { email: a.email },
+      update: { hashedPassword: hashed },
+      create: { email: a.email, hashedPassword: hashed, firstName: a.first, lastName: a.last, branchId: a.branchId, subCentreId: a.subId },
+    });
+    ids[a.email] = u.id;
+    await prisma.userRole.createMany({ data: [{ userId: u.id, roleId: a.role.id }], skipDuplicates: true });
+    if (a.branchId) await prisma.userBranchAssignment.createMany({ data: [{ userId: u.id, branchId: a.branchId }], skipDuplicates: true });
+    if (a.subId) await prisma.userSubCentreAssignment.createMany({ data: [{ userId: u.id, subCentreId: a.subId }], skipDuplicates: true });
+  }
+
+  if ((await prisma.requisition.count()) === 0) {
+    const products = await prisma.product.findMany({ orderBy: { id: 'asc' }, take: 6 });
+    const hq = ids['demo.hq@paperleaf.test'];
+    const lines = (qty: number) => products.map((p) => ({ productId: p.id, quantity: qty, unitPrice: p.inr ?? 0 }));
+    const now = new Date();
+    // HQ stock in from the vendor, so there is stock to hand out.
+    await prisma.requisition.create({
+      data: { fromEntityType: 'vendor', fromVendorId: vendor.id, toEntityType: 'hq', createdByUserId: hq, status: 'completed', reference: 'DEMO-STOCKIN', invoiceNum: 'PLDEMO1', invoiceDate: now, receivedAckAt: now, receivedAckByUserId: hq, items: { create: lines(100) } },
+    });
+    // A sub-centre request waiting for HQ to acknowledge.
+    await prisma.requisition.create({
+      data: { fromEntityType: 'subcentre', fromSubcentreId: sub.id, toEntityType: 'hq', createdByUserId: ids['demo.subcentre@paperleaf.test'], status: 'pending_ack_request_to', reference: 'DEMO-SC-REQ', invoiceNum: 'PLDEMO2', invoiceDate: now, items: { create: lines(20) } },
+    });
+  }
 }
 
 main()
