@@ -17,17 +17,23 @@ Every demo account uses the password `Demo@1234`. The login page has a button fo
 | Sub-centre | demo.subcentre@paperleaf.test | Order from HQ, fulfil branch orders, return stock |
 | Branch | demo.branch@paperleaf.test | Order from its sub-centre, return stock |
 
-The demo data is shared and public, so don't enter anything real. HQ starts with 100 copies of each of six books, and a sub-centre request is waiting for HQ to acknowledge.
+The demo data is shared and public, so don't enter anything real. The seed also adds about 90 days of requisitions and payments, so the dashboard charts have something to show, and a sub-centre request is waiting for HQ to acknowledge.
 
 A good path: sign in as **HQ**, open Transactions > Requisitions and acknowledge the pending request, dispatch it and mark it delivered. Then sign in as **Sub-centre** and confirm receipt, order from the sub-centre as **Branch**, and watch the numbers move on the Stock Summary and Payment Summary reports.
 
 ![HQ tour: products, requisitions, stock, payments, directory, users](docs/hq-tour.gif)
 
+### Dashboard
+
+The dashboard has eight KPI cards that show the change against the previous period, plus charts for requisition activity, status mix, payments, order flows, top products, sales by category and lowest stock. Use the 7D, 30D, 90D and 1Y buttons to change the range. Cards and status slices open the matching filtered list. Each role sees its own numbers: HQ sees everything, a sub-centre or branch sees its own.
+
+![Dashboard: switching ranges, the count and value views, and the status chart](docs/dashboard-tour.gif)
+
 ## Screenshots
 
 | | |
 | --- | --- |
-| ![Login with demo accounts](docs/login.png)<br>Login, with one-click demo roles | ![HQ dashboard](docs/hq-dashboard.png)<br>HQ dashboard with live counts |
+| ![Login with demo accounts](docs/login.png)<br>Login, with one-click demo roles | ![HQ dashboard](docs/hq-dashboard.png)<br>HQ dashboard with KPIs and charts |
 | ![Product catalogue](docs/products.png)<br>Catalogue of 26 books and magazines | ![Requisitions list](docs/requisitions.png)<br>Requisitions with their status |
 | ![Stock summary](docs/stock-summary.png)<br>Stock summary per entity and product | ![Payment summary](docs/payment-summary.png)<br>Payment summary: initiated, received, pending |
 | ![Branch ordering](docs/branch-products.png)<br>A branch adding titles to its cart | ![Sub-centre requisitions](docs/subcentre-requisitions.png)<br>The sub-centre's view of its requisitions |
@@ -57,7 +63,7 @@ Which entity a user belongs to decides everything they can see and do. A user as
 | `api/` | NestJS 11, Prisma 6, PostgreSQL, JWT in HTTP-only cookies, bcrypt |
 | Hosting | Vercel for both apps, Neon for Postgres |
 
-The API has about 110 routes under `/api/v1`: auth, users, roles and permissions, locations (countries, states, districts, postal codes), the directory (zones, sub-centres, branches), vendors, the catalogue, requisitions, stock returns, the payment ledger, uploads and support tickets. Errors share one shape, `{ "success": false, "error": { "code", "message", "details" } }`, and lists come back as `{ items, total, page, total_pages, page_size }`. Access is checked per route with permission names like `requisition:write` or `stock_return:read`.
+The API has about 110 routes under `/api/v1`: auth, users, roles and permissions, locations (countries, states, districts, postal codes), the directory (zones, sub-centres, branches), vendors, the catalogue, requisitions, stock returns, the payment ledger, dashboard analytics, uploads and support tickets. Errors share one shape, `{ "success": false, "error": { "code", "message", "details" } }`, and lists come back as `{ items, total, page, total_pages, page_size }`. Access is checked per route with permission names like `requisition:write` or `stock_return:read`.
 
 ## Project layout
 
@@ -67,7 +73,7 @@ api/
   prisma/seed.ts           permissions, roles, locations, catalogue, demo data
   src/auth/                login, refresh, guard, permission decorators
   src/crud/                generic controller factory for the master tables
-  src/modules/             requisitions, stock-returns, payment-ledger, vendors, catalogue, users, roles
+  src/modules/             requisitions, stock-returns, payment-ledger, analytics, vendors, catalogue, users, roles
 frontend/
   src/features/            auth and other redux slices
   src/pages/               one file per screen
