@@ -252,6 +252,7 @@
   font-size: 0.75rem;
   color: var(--color-danger);
   line-height: 1.4;
+  min-height: 1.05rem;
 }
 
 .pl-input {

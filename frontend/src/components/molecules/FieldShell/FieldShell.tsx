@@ -29,13 +29,12 @@ export const FieldShell = ({
       </label>
     )}
     {children}
-    <p className={cn('pl-field__hint', (error || !helperText) && 'pl-field__hint--empty')}>
-      {!error ? helperText : '\u00a0'}
-    </p>
-    {error && (
+    {error ? (
       <p className="pl-field__error" role="alert">
         {error}
       </p>
+    ) : (
+      <p className={cn('pl-field__hint', !helperText && 'pl-field__hint--empty')}>{helperText}</p>
     )}
   </fieldset>
 );
